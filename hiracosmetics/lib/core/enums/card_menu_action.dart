@@ -1,0 +1,1 @@
+enum CardMenuAction { edit, delete }
