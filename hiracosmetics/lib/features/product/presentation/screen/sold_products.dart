@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hiracosmetics/core/configs/theme/theme_provider.dart';
 import 'package:hiracosmetics/features/category/presentation/category/category_provider.dart';
 import 'package:hiracosmetics/features/product/data/models/product.dart';
 import 'package:hiracosmetics/features/product/presentation/provider/product_provider.dart';
@@ -31,7 +32,7 @@ class SalesPage extends ConsumerWidget {
     final selectedCategory = ref.watch(selectedCategoryProvider);
     final asyncSoldProducts = ref.watch(soldProductsProvider);
     final categories = ref.watch(categoryNotifierProvider);
-
+    final themeMode = ref.watch(themeProvider);
     return Scaffold(
       appBar: AppBar(title: const Text('Sales')),
       body: asyncSoldProducts.when(
@@ -88,8 +89,10 @@ class SalesPage extends ConsumerWidget {
                                   decoration: BoxDecoration(
                                     color:
                                         selected
-                                            ? Colors.white
-                                            : const Color(0xFF1A237E),
+                                            ? Theme.of(
+                                              context,
+                                            ).colorScheme.primary
+                                            : Theme.of(context).cardTheme.color,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   alignment: Alignment.center,
@@ -98,8 +101,12 @@ class SalesPage extends ConsumerWidget {
                                     style: TextStyle(
                                       color:
                                           selected
-                                              ? const Color(0xFF1A237E)
-                                              : Colors.white70,
+                                              ? Theme.of(
+                                                context,
+                                              ).cardTheme.color
+                                              : Theme.of(
+                                                context,
+                                              ).colorScheme.onSurface,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -125,8 +132,10 @@ class SalesPage extends ConsumerWidget {
                                   decoration: BoxDecoration(
                                     color:
                                         selected
-                                            ? Colors.white
-                                            : const Color(0xFF1A237E),
+                                            ? Theme.of(
+                                              context,
+                                            ).colorScheme.primary
+                                            : Theme.of(context).cardTheme.color,
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   alignment: Alignment.center,
@@ -135,8 +144,12 @@ class SalesPage extends ConsumerWidget {
                                     style: TextStyle(
                                       color:
                                           selected
-                                              ? const Color(0xFF1A237E)
-                                              : Colors.white70,
+                                              ? Theme.of(
+                                                context,
+                                              ).cardTheme.color
+                                              : Theme.of(
+                                                context,
+                                              ).colorScheme.onSurface,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -193,7 +206,10 @@ class SalesPage extends ConsumerWidget {
                                 category: product.type ?? 'unknown',
                                 label: product.name,
                                 count: product.soldQuantity,
-                                borderColor: const Color(0xFF1A237E),
+                                borderColor:
+                                    themeMode == ThemeMode.dark
+                                        ? const Color(0xFF1A237E)
+                                        : Color.fromARGB(255, 219, 217, 217),
                                 buyPrice: calculateSingleProductProfit(product),
                                 price: product.price,
                                 date: product.saledAt?.toIso8601String() ?? '',

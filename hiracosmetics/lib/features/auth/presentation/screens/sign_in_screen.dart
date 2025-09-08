@@ -111,7 +111,7 @@ class SignInScreen extends HookConsumerWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Sign in to continue your fitness journey',
+                      'Sign in to continue to track your products',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: Theme.of(context).colorScheme.secondary,
                       ),

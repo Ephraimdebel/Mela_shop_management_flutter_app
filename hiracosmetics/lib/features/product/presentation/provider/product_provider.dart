@@ -9,22 +9,30 @@ part 'product_provider.g.dart';
 @riverpod
 class ProductNotifier extends _$ProductNotifier {
   @override
-  AsyncValue<List<Product>> build() {
-    loadProducts();
-    return const AsyncValue.loading();
-  }
-
-  Future<void> loadProducts() async {
-    state = const AsyncValue.loading();
+  Future<List<Product>> build() async {
     final result = await ref.read(productRepositoryProvider).getProducts();
-    state = result.fold(
-      (error) => AsyncValue.error(error, StackTrace.current),
-      (products) => AsyncValue.data(products),
+    return result.fold(
+      (error) => throw Exception(error), // AsyncValue will wrap this as error
+      (products) => products,
     );
   }
 
   /// 🔹 Helper: safely get current product list
   List<Product> get _products => state.value ?? [];
+
+  /// 🔹 Reload products
+  Future<void> loadProducts() async {
+    state = const AsyncValue.loading();
+    try {
+      final result = await ref.read(productRepositoryProvider).getProducts();
+      state = result.fold(
+        (error) => AsyncValue.error(error, StackTrace.current),
+        (products) => AsyncValue.data(products),
+      );
+    } catch (e, st) {
+      state = AsyncValue.error(e, st);
+    }
+  }
 
   /// 🔹 Add new product
   Future<void> addProduct(
@@ -51,9 +59,7 @@ class ProductNotifier extends _$ProductNotifier {
     final result = await ref.read(productRepositoryProvider).addProduct(product);
     result.fold(
       (error) => debugPrint('❌ Failed to add product: $error'),
-      (_) {
-        state = AsyncValue.data([product, ..._products]);
-      },
+      (_) => state = AsyncValue.data([product, ..._products]),
     );
   }
 
@@ -127,23 +133,23 @@ class ProductNotifier extends _$ProductNotifier {
     );
   }
 
-  /// 🔹 Streams (leave them as they are, since they bypass `state`)
+  /// 🔹 Streams
   Stream<List<Product>> getSoldProducts() {
     return ref.read(productRepositoryProvider).getSoldProducts().map(
-      (either) => either.fold(
-        (error) => throw Exception('Failed to load sold products: $error'),
-        (products) => products,
-      ),
-    );
+          (either) => either.fold(
+            (error) => throw Exception('Failed to load sold products: $error'),
+            (products) => products,
+          ),
+        );
   }
 
   Stream<Map<String, dynamic>> getDailyStats() {
     return ref.read(productRepositoryProvider).dailyStats().map(
-      (either) => either.fold(
-        (error) => throw Exception('Failed to load daily stats: $error'),
-        (stats) => stats,
-      ),
-    );
+          (either) => either.fold(
+            (error) => throw Exception('Failed to load daily stats: $error'),
+            (stats) => stats,
+          ),
+        );
   }
 
   Future<Map<String, dynamic>> getMonthlyStats(int month) async {

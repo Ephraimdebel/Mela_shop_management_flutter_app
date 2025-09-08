@@ -20,7 +20,7 @@ class OverviewCard extends StatelessWidget {
       margin: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         border: Border(left: BorderSide(color: borderColor, width: 4)),
-        color: Color(0xFF1A237E),
+        color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(12),
       ),
       padding: EdgeInsets.all(12),

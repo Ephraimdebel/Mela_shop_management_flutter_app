@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hiracosmetics/core/configs/router-configs/route_names.dart';
+import 'package:hiracosmetics/core/configs/theme/theme_provider.dart';
 import 'package:hiracosmetics/core/dialogs/delete_dialog.dart';
 import 'package:hiracosmetics/core/dialogs/logout_dialog.dart';
 import 'package:hiracosmetics/core/enums/menu_action.dart';
@@ -274,7 +275,7 @@ class ProductsPage extends ConsumerWidget {
       productNotifierProvider,
     ); // AsyncValue<List<Product>>
     final categories = ref.watch(categoryNotifierProvider);
-
+    final themeMode = ref.watch(themeProvider);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Products'),
@@ -304,6 +305,33 @@ class ProductsPage extends ConsumerWidget {
                     child: Text('Logout'),
                   ),
                 ],
+          ),
+          // Consumer(
+          //   builder: (context, ref, _) {
+          //     final themeMode = ref.watch(themeProvider);
+          //     return SwitchListTile(
+          //       title: const Text("Dark Mode"),
+          //       value: themeMode == ThemeMode.dark,
+          //       onChanged:
+          //           (_) => ref.read(themeProvider.notifier).toggleTheme(),
+          //     );
+          //   },
+          // ),
+          Consumer(
+            builder: (context, ref, _) {
+              final themeMode = ref.watch(themeProvider);
+              final isDark = themeMode == ThemeMode.dark;
+
+              return IconButton(
+                icon: Icon(
+                  isDark ? Icons.light_mode : Icons.dark_mode, // 🌙 or ☀️
+                  color: isDark ? Colors.white : Colors.black54, // adapt colors
+                ),
+                onPressed: () {
+                  ref.read(themeProvider.notifier).toggleTheme();
+                },
+              );
+            },
           ),
         ],
       ),
@@ -347,8 +375,8 @@ class ProductsPage extends ConsumerWidget {
                               decoration: BoxDecoration(
                                 color:
                                     selected
-                                        ? Colors.white
-                                        : const Color(0xFF1A237E),
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(context).cardTheme.color,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               alignment: Alignment.center,
@@ -357,8 +385,10 @@ class ProductsPage extends ConsumerWidget {
                                 style: TextStyle(
                                   color:
                                       selected
-                                          ? const Color(0xFF1A237E)
-                                          : Colors.white70,
+                                          ? Theme.of(context).cardTheme.color
+                                          : Theme.of(
+                                            context,
+                                          ).colorScheme.onSurface,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -384,8 +414,8 @@ class ProductsPage extends ConsumerWidget {
                               decoration: BoxDecoration(
                                 color:
                                     selected
-                                        ? Colors.white
-                                        : const Color(0xFF1A237E),
+                                        ? Theme.of(context).colorScheme.primary
+                                        : Theme.of(context).cardTheme.color,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               alignment: Alignment.center,
@@ -394,8 +424,10 @@ class ProductsPage extends ConsumerWidget {
                                 style: TextStyle(
                                   color:
                                       selected
-                                          ? const Color(0xFF1A237E)
-                                          : Colors.white70,
+                                          ? Theme.of(context).cardTheme.color
+                                          : Theme.of(
+                                            context,
+                                          ).colorScheme.onSurface,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -411,8 +443,22 @@ class ProductsPage extends ConsumerWidget {
             child: productAsync.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error:
-                  (err, stack) =>
-                      Center(child: Text('Error loading products: $err')),
+                  (err, stack) => Center(
+                    child: Column(
+                      children: [
+                        Text('Check your internet connection'),
+                        // reload button
+                        ElevatedButton(
+                          onPressed: () {
+                            ref
+                                .read(productNotifierProvider.notifier)
+                                .loadProducts();
+                          },
+                          child: const Text('Retry'),
+                        ),
+                      ],
+                    ),
+                  ),
               data: (products) {
                 // Filter products by selected category
                 final filteredProducts =
@@ -460,7 +506,10 @@ class ProductsPage extends ConsumerWidget {
                                 count:
                                     (product.quantity ?? 0) -
                                     (product.soldQuantity ?? 0),
-                                borderColor: const Color(0xFF1A237E),
+                                borderColor:
+                                    themeMode == ThemeMode.dark
+                                        ? const Color(0xFF1A237E)
+                                        : Color.fromARGB(255, 219, 217, 217),
                                 buyPrice: product.buyPrice ?? 0,
                                 date:
                                     product.createdAt?.toIso8601String() ?? '',

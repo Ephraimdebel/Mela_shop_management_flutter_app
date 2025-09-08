@@ -137,7 +137,12 @@ class _AddProductPageState extends ConsumerState<AddProductPage> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _addProduct,
-                  child: const Text('Add Product'),
+                  child: Text(
+                    'Add Product',
+                    style: TextStyle(
+                      color: Theme.of(context).textTheme.bodyMedium?.color,
+                    ),
+                  ),
                 ),
               ),
             ],

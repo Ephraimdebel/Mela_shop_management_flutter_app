@@ -24,7 +24,7 @@ class CategoryCard extends StatelessWidget {
       margin: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         border: Border(left: BorderSide(color: borderColor, width: 4)),
-        color: const Color(0xFF1A237E),
+        color: Theme.of(context).cardTheme.color,
         borderRadius: BorderRadius.circular(12),
       ),
       padding: const EdgeInsets.all(12),
@@ -40,14 +40,12 @@ class CategoryCard extends StatelessWidget {
               Text(
                 label,
                 style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                    color: Colors.white),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                  // color: Colors.white,
+                ),
               ),
-              Text(
-                'Revenue: $revenue',
-                style: const TextStyle(fontSize: 14, color: Colors.white70),
-              ),
+              Text('Revenue: $revenue', style: const TextStyle(fontSize: 14)),
             ],
           ),
 

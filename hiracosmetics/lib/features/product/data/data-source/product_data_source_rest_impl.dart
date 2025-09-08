@@ -14,7 +14,7 @@ class ProductDataSourceRestImpl implements ProductDataSource {
       final dio = await ref.getBetterDio();
       await dio.post("/products/add", data: product.toJson());
     } catch (e) {
-      print('Error adding product: $e');
+      // print('Error adding product: $e');
       throw Exception("Error adding product: $e");
     }
   }
@@ -29,7 +29,7 @@ class ProductDataSourceRestImpl implements ProductDataSource {
         .map((json) => Product.fromJson(json))
         .toList();
     } catch (e) {
-      print('Error fetching products: $e');
+      // print('Error fetching products: $e');
       throw Exception("Error fetching products: $e");
     }
   }

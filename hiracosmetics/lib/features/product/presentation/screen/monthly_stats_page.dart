@@ -217,7 +217,13 @@ class MonthlyStatsPage extends ConsumerWidget {
                         width: double.infinity,
                         child: ElevatedButton(
                           onPressed: () => _showAddCategoryDialog(context),
-                          child: const Text('Add Category'),
+                          child: Text(
+                            'Add Category',
+                            style: TextStyle(
+                              color:
+                                  Theme.of(context).textTheme.bodyMedium?.color,
+                            ),
+                          ),
                         ),
                       ),
                     ],

@@ -35,8 +35,12 @@ class ProductCard extends StatelessWidget {
     final cardContent = Container(
       margin: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        border: Border(left: BorderSide(color: borderColor, width: 4)),
-        color: const Color(0xFF1A237E),
+        // i want full border
+        border: Border.all(color: borderColor, width: 1),
+        // color: const Color(0xFF1A237E),
+        // card theme
+        color: Theme.of(context).cardTheme.color,
+
         borderRadius: BorderRadius.circular(12),
       ),
       padding: const EdgeInsets.all(6),
@@ -45,19 +49,23 @@ class ProductCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 12, color: Colors.grey),
+              Icon(
+                icon,
+                size: 12,
+                color: Theme.of(context).textTheme.bodyMedium?.color,
+              ),
               const SizedBox(width: 2),
               Text(
                 category,
-                style: const TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  color: Colors.grey,
+                  color: Theme.of(context).textTheme.bodyMedium?.color,
                 ),
               ),
               const Spacer(),
               // stock/sold badge
               Container(
-                // padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                 decoration: BoxDecoration(
                   color: borderColor.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(12),
@@ -66,7 +74,7 @@ class ProductCard extends StatelessWidget {
                   '$count ${onClick != null ? "in stock" : "sold"}',
                   style: const TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: Colors.grey,
+                    color: Color.fromARGB(255, 143, 141, 141),
                     fontSize: 12,
                   ),
                 ),
@@ -84,7 +92,10 @@ class ProductCard extends StatelessWidget {
                 //   tooltip: "Delete",
                 // ),
                 PopupMenuButton<CardMenuAction>(
-                  icon: const Icon(Icons.more_vert),
+                  icon: Icon(
+                    Icons.more_vert,
+                    color: Theme.of(context).iconTheme.color,
+                  ),
                   onSelected: (value) async {
                     switch (value) {
                       case CardMenuAction.edit:
@@ -131,13 +142,13 @@ class ProductCard extends StatelessWidget {
                           '$price Birr',
                           style: TextStyle(
                             fontSize: 12,
-                            color: Colors.grey[400],
+                            color: Colors.grey[500],
                           ),
                         ),
                       // const SizedBox(width: 4),
                       Text(
                         '$buyPrice Birr',
-                        style: TextStyle(fontSize: 12, color: Colors.grey[400]),
+                        style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                       ),
                     ],
                   ),
@@ -150,7 +161,7 @@ class ProductCard extends StatelessWidget {
                             )?.toLocal().toString().split(' ').first ??
                             date
                         : 'No date',
-                    style: TextStyle(fontSize: 12, color: Colors.grey[400]),
+                    style: TextStyle(fontSize: 12, color: Colors.grey[500]),
                   ),
                   const SizedBox(width: 8),
                 ],
@@ -160,16 +171,25 @@ class ProductCard extends StatelessWidget {
           if (onClick != null)
             SizedBox(
               width: double.infinity,
-              child: ElevatedButton(
+              child: TextButton(
                 onPressed: onClick,
-                style: ElevatedButton.styleFrom(
+                style: TextButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(8),
+                    side: BorderSide(
+                      color: borderColor, // border color
+                      width: 1.5, // border width
+                    ),
                   ),
-                  backgroundColor: const Color(0xFF0D1344),
+                  backgroundColor: Theme.of(context).colorScheme.onSecondary,
                 ),
-                child: const Text('Sell Product'),
+                child: Text(
+                  'Sell Product',
+                  style: TextStyle(
+                    color: Theme.of(context).textTheme.bodyMedium?.color,
+                  ),
+                ),
               ),
             ),
         ],

@@ -136,7 +136,7 @@ class SignUpScreen extends HookConsumerWidget {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      'Start your fitness journey today',
+                      'Start tracking your products today',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: Theme.of(context).colorScheme.secondary,
                       ),

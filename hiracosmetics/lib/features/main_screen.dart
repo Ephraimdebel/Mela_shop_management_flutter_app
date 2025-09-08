@@ -45,7 +45,7 @@ class MainScreen extends HookWidget {
               child: Icon(
                 Icons.add,
                 size: 28,
-                color: const Color.fromARGB(255, 225, 222, 222),
+                // color: const Color.fromARGB(255, 225, 222, 222),
               ),
             ),
             selectedIcon: Container(
